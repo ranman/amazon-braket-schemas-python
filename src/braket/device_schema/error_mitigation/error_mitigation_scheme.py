@@ -11,10 +11,10 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class ErrorMitigationScheme(BaseModel):
+class ErrorMitigationScheme(BraketBaseModel):
     """
     Base class for an error mitigation scheme.
     """

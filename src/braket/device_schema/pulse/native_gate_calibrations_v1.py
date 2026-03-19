@@ -13,12 +13,13 @@
 
 from typing import Any, Optional, Union
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class InstructionArgument(BaseModel):
+class InstructionArgument(BraketBaseModel):
     """
     Defines an Instruction argument
 
@@ -36,7 +37,7 @@ class InstructionArgument(BaseModel):
     optional: bool = False
 
 
-class Instruction(BaseModel):
+class Instruction(BraketBaseModel):
     """
     Defines a Native Gate Calibration Instruction
 
@@ -46,10 +47,10 @@ class Instruction(BaseModel):
     """
 
     name: str
-    arguments: Optional[list[InstructionArgument]]
+    arguments: Optional[list[InstructionArgument]] = None
 
 
-class PulseFunctionArgument(BaseModel):
+class PulseFunctionArgument(BraketBaseModel):
     """
     Defines a pulse function argument
 
@@ -67,7 +68,7 @@ class PulseFunctionArgument(BaseModel):
     optional: bool = False
 
 
-class PulseFunction(BaseModel):
+class PulseFunction(BraketBaseModel):
     """
     Defines a pulse function used in native gate calibrations
 
@@ -80,7 +81,7 @@ class PulseFunction(BaseModel):
     arguments: list[PulseFunctionArgument]
 
 
-class NativeGate(BaseModel):
+class NativeGate(BraketBaseModel):
     """
     Defines a native gate
 
@@ -97,7 +98,7 @@ class NativeGate(BaseModel):
     calibrations: list[Union[Instruction, PulseFunction]]
 
 
-class TemplateWaveformArgument(BaseModel):
+class TemplateWaveformArgument(BraketBaseModel):
     """
     Defines a template waveform's argument
 
@@ -114,7 +115,7 @@ class TemplateWaveformArgument(BaseModel):
     optional: bool = False
 
 
-class Waveform(BaseModel):
+class Waveform(BraketBaseModel):
     """
     Defines the base type for waveforms
 
@@ -200,6 +201,6 @@ class NativeGateCalibrations(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.pulse.native_gate_calibrations", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     gates: dict[str, dict[str, list[NativeGate]]]
     waveforms: dict[str, Union[TemplateWaveform, ArbitraryWaveform]]

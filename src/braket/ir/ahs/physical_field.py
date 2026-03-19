@@ -14,12 +14,12 @@
 from decimal import Decimal
 from typing import Union
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.ir.ahs.time_series import TimeSeries
 
 
-class PhysicalField(BaseModel):
+class PhysicalField(BraketBaseModel):
     """
     Represents the temporal and spatial dependence of a control parameter affecting the atoms
 

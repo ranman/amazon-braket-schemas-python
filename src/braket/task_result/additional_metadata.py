@@ -13,7 +13,7 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.ir.ahs import Program as AHSProgram
 from braket.ir.annealing import Problem
@@ -31,7 +31,7 @@ from braket.task_result.simulator_metadata_v1 import SimulatorMetadata
 from braket.task_result.xanadu_metadata_v1 import XanaduMetadata
 
 
-class AdditionalMetadata(BaseModel):
+class AdditionalMetadata(BraketBaseModel):
     """
     The additional metadata result schema.
 
@@ -57,13 +57,13 @@ class AdditionalMetadata(BaseModel):
         >>> AdditionalMetadata(action=OpenQASMProgram(source='OPENQASM3.0; cx $0, $1'))
     """
 
-    action: Optional[Union[JaqcdProgram, OpenQASMProgram, BlackbirdProgram, Problem, AHSProgram]]
-    aqtMetadata: Optional[AqtMetadata]
-    dwaveMetadata: Optional[DwaveMetadata]
-    ionqMetadata: Optional[IonQMetadata]
-    rigettiMetadata: Optional[RigettiMetadata]
-    oqcMetadata: Optional[OqcMetadata]
-    xanaduMetadata: Optional[XanaduMetadata]
-    queraMetadata: Optional[QueraMetadata]
-    simulatorMetadata: Optional[SimulatorMetadata]
-    iqmMetadata: Optional[IqmMetadata]
+    action: Optional[Union[JaqcdProgram, OpenQASMProgram, BlackbirdProgram, Problem, AHSProgram]] = None
+    aqtMetadata: Optional[AqtMetadata] = None
+    dwaveMetadata: Optional[DwaveMetadata] = None
+    ionqMetadata: Optional[IonQMetadata] = None
+    rigettiMetadata: Optional[RigettiMetadata] = None
+    oqcMetadata: Optional[OqcMetadata] = None
+    xanaduMetadata: Optional[XanaduMetadata] = None
+    queraMetadata: Optional[QueraMetadata] = None
+    simulatorMetadata: Optional[SimulatorMetadata] = None
+    iqmMetadata: Optional[IqmMetadata] = None

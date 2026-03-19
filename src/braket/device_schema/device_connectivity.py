@@ -11,10 +11,10 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class DeviceConnectivity(BaseModel):
+class DeviceConnectivity(BraketBaseModel):
     """
     This schema defines the common properties that need to be existent if a connection is defined.
 

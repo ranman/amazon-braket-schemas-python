@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from pydantic.v1 import Field, constr
+from pydantic import Field, constr
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
@@ -28,7 +28,7 @@ class AqtMetadata(BraketSchemaBase):
 
     _AQT_METADATA_HEADER = BraketSchemaHeader(name="braket.task_result.aqt_metadata", version="1")
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_AQT_METADATA_HEADER, const=_AQT_METADATA_HEADER
+        default=_AQT_METADATA_HEADER
     )
 
     compiledProgram: constr(min_length=2)

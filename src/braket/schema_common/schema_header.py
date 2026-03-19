@@ -13,10 +13,12 @@
 
 from importlib import import_module
 
-from pydantic.v1 import BaseModel, constr
+from pydantic import ConfigDict, constr
+
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class BraketSchemaHeader(BaseModel):
+class BraketSchemaHeader(BraketBaseModel):
     """
     BraketSchemaHeader which dictates the schema and the version.
 
@@ -27,6 +29,8 @@ class BraketSchemaHeader(BaseModel):
     Examples:
         >>> BraketSchemaHeader(name="braket.task_result.annealing_task_result", version="1.0")
     """
+
+    model_config = ConfigDict(coerce_numbers_to_str=True)
 
     name: constr(min_length=1)
     version: constr(min_length=1, max_length=50)

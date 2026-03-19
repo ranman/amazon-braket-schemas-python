@@ -13,10 +13,10 @@
 
 from typing import Optional
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class ResultType(BaseModel):
+class ResultType(BraketBaseModel):
     """
     Provides the result type for a quantum task to return.
 
@@ -39,6 +39,6 @@ class ResultType(BaseModel):
     """
 
     name: str
-    observables: Optional[list[str]]
-    minShots: Optional[int]
-    maxShots: Optional[int]
+    observables: Optional[list[str]] = None
+    minShots: Optional[int] = None
+    maxShots: Optional[int] = None

@@ -13,7 +13,7 @@
 
 from typing import Optional
 
-from pydantic.v1 import AnyUrl, Field
+from pydantic import AnyUrl, Field
 
 from braket.device_schema.pulse.frame_v1 import Frame
 from braket.device_schema.pulse.port_v1 import Port
@@ -138,13 +138,13 @@ class PulseDeviceActionProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.pulse.pulse_device_action_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     supportedQhpTemplateWaveforms: dict[str, PulseFunction]
     ports: dict[str, Port]
     supportedFunctions: dict[str, PulseFunction]
-    frames: Optional[dict[str, Frame]]
+    frames: Optional[dict[str, Frame]] = None
     supportsLocalPulseElements: Optional[bool] = True
     supportsDynamicFrames: Optional[bool] = True
     supportsNonNativeGatesWithPulses: Optional[bool] = False
-    validationParameters: Optional[dict[str, float]]
-    nativeGateCalibrationsRef: Optional[AnyUrl]
+    validationParameters: Optional[dict[str, float]] = None
+    nativeGateCalibrationsRef: Optional[AnyUrl] = None

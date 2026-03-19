@@ -14,7 +14,8 @@
 from enum import Enum
 from typing import Optional
 
-from pydantic.v1 import BaseModel, Field, confloat
+from pydantic import Field, confloat
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
@@ -28,7 +29,7 @@ class QubitDirection(str, Enum):
     TARGET = "target"
 
 
-class FidelityType(BaseModel):
+class FidelityType(BraketBaseModel):
     """
     Fidelity measurement types
     Attributes:
@@ -38,10 +39,10 @@ class FidelityType(BaseModel):
     """
 
     name: str
-    description: Optional[str]
+    description: Optional[str] = None
 
 
-class GateFidelity2Q(BaseModel):
+class GateFidelity2Q(BraketBaseModel):
     """
     Describes the fidelity of two-qubit pairing
     Attributes:
@@ -62,7 +63,7 @@ class GateFidelity2Q(BaseModel):
     fidelityType: FidelityType
 
 
-class TwoQubitProperties(BaseModel):
+class TwoQubitProperties(BraketBaseModel):
     """
     The standard two-qubit calibration details for a quantum hardware provider
     Attributes:
@@ -72,7 +73,7 @@ class TwoQubitProperties(BaseModel):
     twoQubitGateFidelity: list[GateFidelity2Q]
 
 
-class Fidelity1Q(BaseModel):
+class Fidelity1Q(BraketBaseModel):
     """
     Describes one qubit fidelity measured on a qubit
     Attributes:
@@ -88,7 +89,7 @@ class Fidelity1Q(BaseModel):
     standardError: Optional[confloat(ge=0, le=1)] = None
 
 
-class CoherenceTime(BaseModel):
+class CoherenceTime(BraketBaseModel):
     """
     The coherence time values provided for the device
     Attributes:
@@ -98,11 +99,11 @@ class CoherenceTime(BaseModel):
     """
 
     value: float
-    standardError: Optional[float]
+    standardError: Optional[float] = None
     unit: str
 
 
-class OneQubitProperties(BaseModel):
+class OneQubitProperties(BraketBaseModel):
     """
     The standard one-qubit calibration details for a quantum hardware provider
     Attributes:
@@ -200,6 +201,6 @@ class StandardizedGateModelQpuDeviceProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.standardized_gate_model_qpu_device_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     oneQubitProperties: dict[str, OneQubitProperties]
     twoQubitProperties: dict[str, TwoQubitProperties]

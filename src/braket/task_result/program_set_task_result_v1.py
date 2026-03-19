@@ -13,7 +13,7 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import Field
+from pydantic import Field
 
 from braket.schema_common.schema_base import BraketSchemaBase
 from braket.schema_common.schema_header import BraketSchemaHeader
@@ -38,9 +38,9 @@ class ProgramSetTaskResult(BraketSchemaBase):
         name="braket.task_result.program_set_task_result", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_PROGRAM_SET_TASK_RESULT_HEADER, const=_PROGRAM_SET_TASK_RESULT_HEADER
+        default=_PROGRAM_SET_TASK_RESULT_HEADER
     )
 
     programResults: Union[list[str], list[ProgramResult]]
     taskMetadata: Union[str, ProgramSetTaskMetadata]
-    s3Location: Optional[tuple[str, str]]
+    s3Location: Optional[tuple[str, str]] = None

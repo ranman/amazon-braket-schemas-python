@@ -13,7 +13,7 @@
 
 from typing import Optional
 
-from pydantic.v1 import Field, confloat, constr
+from pydantic import Field, confloat, constr
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
@@ -31,8 +31,8 @@ class IonQMetadata(BraketSchemaBase):
 
     _IONQ_METADATA_HEADER = BraketSchemaHeader(name="braket.task_result.ionq_metadata", version="1")
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_IONQ_METADATA_HEADER, const=_IONQ_METADATA_HEADER
+        default=_IONQ_METADATA_HEADER
     )
     sharpenedProbabilities: Optional[
-        dict[constr(regex="^[01]+$", min_length=1), confloat(ge=0, le=1)]
+        dict[constr(pattern="^[01]+$", min_length=1), confloat(ge=0, le=1)]
     ] = None

@@ -13,7 +13,7 @@
 
 from typing import Union
 
-from pydantic.v1 import Field
+from pydantic import Field
 
 from braket.ir.openqasm import Program
 from braket.schema_common.schema_base import BraketSchemaBase
@@ -41,7 +41,7 @@ class ProgramResult(BraketSchemaBase):
         name="braket.task_result.program_result", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_PROGRAM_SET_PROGRAM_RESULT_HEADER, const=_PROGRAM_SET_PROGRAM_RESULT_HEADER
+        default=_PROGRAM_SET_PROGRAM_RESULT_HEADER
     )
 
     executableResults: Union[

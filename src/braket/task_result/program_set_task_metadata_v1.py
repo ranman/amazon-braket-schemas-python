@@ -13,7 +13,8 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import BaseModel, Field, conint, constr
+from pydantic import Field, conint, constr
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.device_schema.common.gate_model_device_parameters_v1 import GateModelDeviceParameters
 from braket.device_schema.ionq.ionq_device_parameters_v1 import IonqDeviceParameters
@@ -31,7 +32,7 @@ from braket.task_result.program_set_executable_failure_v1 import ProgramSetExecu
 from braket.task_result.program_set_executable_result_v1 import ProgramSetExecutableResultMetadata
 
 
-class ProgramMetadata(BaseModel):
+class ProgramMetadata(BraketBaseModel):
     """
     Metadata about the program
 
@@ -77,7 +78,7 @@ class ProgramSetTaskMetadata(BraketSchemaBase):
         name="braket.task_result.program_set_task_metadata", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_PROGRAM_SET_TASK_METADATA_HEADER, const=_PROGRAM_SET_TASK_METADATA_HEADER
+        default=_PROGRAM_SET_TASK_METADATA_HEADER
     )
 
     id: constr(min_length=1)
@@ -93,8 +94,8 @@ class ProgramSetTaskMetadata(BraketSchemaBase):
             RigettiDeviceParameters,
             GateModelDeviceParameters,
         ]
-    ]
-    createdAt: Optional[constr(min_length=1, max_length=24)]
-    endedAt: Optional[constr(min_length=1, max_length=24)]
-    status: Optional[constr(min_length=1, max_length=20)]
+    ] = None
+    createdAt: Optional[constr(min_length=1, max_length=24)] = None
+    endedAt: Optional[constr(min_length=1, max_length=24)] = None
+    status: Optional[constr(min_length=1, max_length=20)] = None
     totalFailedExecutables: int

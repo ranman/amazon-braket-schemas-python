@@ -15,12 +15,13 @@ from __future__ import annotations
 
 import re
 
-from pydantic.v1 import BaseModel
+from pydantic import model_validator
 
+from braket.schema_common.braket_base_model import BraketBaseModel
 from braket.schema_common.schema_header import BraketSchemaHeader  # noqa: F401
 
 
-class BraketSchemaBase(BaseModel):
+class BraketSchemaBase(BraketBaseModel):
     """
     BraketSchemaBase which includes the schema header and should be the parent class for all schemas
 
@@ -29,6 +30,16 @@ class BraketSchemaBase(BaseModel):
     """
 
     braketSchemaHeader: BraketSchemaHeader
+
+    @model_validator(mode="after")
+    def validate_schema_header(self) -> "BraketSchemaBase":
+        expected_header = type(self).model_fields["braketSchemaHeader"].default
+        if (
+            isinstance(expected_header, BraketSchemaHeader)
+            and self.braketSchemaHeader != expected_header
+        ):
+            raise ValueError(f"braketSchemaHeader must equal {expected_header}")
+        return self
 
     @staticmethod
     def import_schema_module(schema: BraketSchemaBase):
@@ -73,7 +84,7 @@ class BraketSchemaBase(BaseModel):
     @staticmethod
     def get_schema_class(module, name):
         def capitalize_first_alpha(string):
-            return re.sub("([a-z])", lambda x: x.groups()[0].upper(), string, 1)
+            return re.sub("([a-z])", lambda x: x.groups()[0].upper(), string, count=1)
 
         class_name = "".join([capitalize_first_alpha(s) for s in name.split(".")[-1].split("_")])
         return getattr(module, class_name)

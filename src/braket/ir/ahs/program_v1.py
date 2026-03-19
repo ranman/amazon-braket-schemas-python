@@ -14,14 +14,15 @@
 
 from decimal import Decimal
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import ConfigDict, Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.ir.ahs.atom_arrangement import AtomArrangement
 from braket.ir.ahs.hamiltonian import Hamiltonian
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class Setup(BaseModel):
+class Setup(BraketBaseModel):
     """
     The initial setup of the quantum register
     Attributes:
@@ -48,9 +49,8 @@ class Program(BraketSchemaBase):
     """
 
     _PROGRAM_HEADER = BraketSchemaHeader(name="braket.ir.ahs.program", version="1")
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     setup: Setup
     hamiltonian: Hamiltonian
 
-    class Config:
-        json_encoders = {Decimal: str}
+    model_config = ConfigDict(json_encoders={Decimal: str})

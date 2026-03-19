@@ -13,7 +13,7 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import Field
+from pydantic import Field
 
 from braket.device_schema.device_action_properties import DeviceActionType
 from braket.device_schema.device_capabilities import DeviceCapabilities
@@ -117,7 +117,7 @@ class RigettiDeviceCapabilities(BraketSchemaBase, DeviceCapabilities):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.rigetti.rigetti_device_capabilities", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     action: dict[
         Union[DeviceActionType, str],
         Union[
@@ -127,6 +127,6 @@ class RigettiDeviceCapabilities(BraketSchemaBase, DeviceCapabilities):
         ],
     ]
     paradigm: GateModelQpuParadigmProperties
-    provider: Optional[RigettiProviderProperties]
-    standardized: Optional[StandardizedGateModelQpuDeviceProperties]
-    pulse: Optional[PulseDeviceActionProperties]
+    provider: Optional[RigettiProviderProperties] = None
+    standardized: Optional[StandardizedGateModelQpuDeviceProperties] = None
+    pulse: Optional[PulseDeviceActionProperties] = None

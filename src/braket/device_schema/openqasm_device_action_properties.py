@@ -13,7 +13,7 @@
 
 from typing import Optional
 
-from pydantic.v1 import constr
+from pydantic import Field, constr
 
 from braket.device_schema.device_action_properties import DeviceActionProperties
 from braket.device_schema.result_type import ResultType
@@ -62,18 +62,18 @@ class OpenQASMDeviceActionProperties(DeviceActionProperties):
 
     """
 
-    actionType: constr(regex=r"^braket\.ir\.openqasm\.program$")
+    actionType: constr(pattern=r"^braket\.ir\.openqasm\.program$")
     supportedOperations: list[str]
-    supportedModifiers: Optional[list[Modifier]] = []
-    supportedPragmas: Optional[list[str]] = []
-    forbiddenPragmas: Optional[list[str]] = []
+    supportedModifiers: Optional[list[Modifier]] = Field(default_factory=list)
+    supportedPragmas: Optional[list[str]] = Field(default_factory=list)
+    forbiddenPragmas: Optional[list[str]] = Field(default_factory=list)
     maximumQubitArrays: Optional[int] = None  # None indicates no limit
     maximumClassicalArrays: Optional[int] = None  # None indicates no limit
-    forbiddenArrayOperations: Optional[list[str]] = []
+    forbiddenArrayOperations: Optional[list[str]] = Field(default_factory=list)
     requiresAllQubitsMeasurement: Optional[bool] = False
     supportPhysicalQubits: Optional[bool] = False
     requiresContiguousQubitIndices: Optional[bool] = False
     supportsPartialVerbatimBox: Optional[bool] = True
     supportsUnassignedMeasurements: Optional[bool] = True
     disabledQubitRewiringSupported: Optional[bool] = False
-    supportedResultTypes: Optional[list[ResultType]]
+    supportedResultTypes: Optional[list[ResultType]] = None

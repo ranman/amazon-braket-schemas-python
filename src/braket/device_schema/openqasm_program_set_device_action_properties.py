@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from pydantic.v1 import conint, constr
+from pydantic import conint, constr
 
 from braket.device_schema.device_action_properties import DeviceActionProperties
 
@@ -25,6 +25,6 @@ class OpenQASMProgramSetDeviceActionProperties(DeviceActionProperties):
             that can be in a single program set.
     """
 
-    actionType: constr(regex=r"^braket\.ir\.openqasm\.program_set$")
+    actionType: constr(pattern=r"^braket\.ir\.openqasm\.program_set$")
     maximumExecutables: conint(ge=0)
     maximumTotalShots: conint(ge=0)

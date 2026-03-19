@@ -14,13 +14,14 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.device_schema.device_execution_window import DeviceExecutionWindow
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class DeviceCost(BaseModel):
+class DeviceCost(BraketBaseModel):
     """
     This class provides the details on the cost of a device.
 
@@ -41,7 +42,7 @@ class DeviceCost(BaseModel):
     unit: str
 
 
-class DeviceDocumentation(BaseModel):
+class DeviceDocumentation(BraketBaseModel):
     """
     This class provides the device documentations like image,
     summary of it and external documentation.
@@ -61,9 +62,9 @@ class DeviceDocumentation(BaseModel):
         >>> DeviceDocumentation.parse_raw(json.dumps(input_json))
     """
 
-    imageUrl: Optional[str]
-    summary: Optional[str]
-    externalDocumentationUrl: Optional[str]
+    imageUrl: Optional[str] = None
+    summary: Optional[str] = None
+    externalDocumentationUrl: Optional[str] = None
 
 
 class DeviceServiceProperties(BraketSchemaBase):
@@ -117,11 +118,11 @@ class DeviceServiceProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.device_service_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     executionWindows: list[DeviceExecutionWindow]
     shotsRange: tuple[int, int]
-    deviceCost: Optional[DeviceCost]
-    deviceDocumentation: Optional[DeviceDocumentation]
-    deviceLocation: Optional[str]
-    updatedAt: Optional[datetime]
-    getTaskPollIntervalMillis: Optional[int]
+    deviceCost: Optional[DeviceCost] = None
+    deviceDocumentation: Optional[DeviceDocumentation] = None
+    deviceLocation: Optional[str] = None
+    updatedAt: Optional[datetime] = None
+    getTaskPollIntervalMillis: Optional[int] = None

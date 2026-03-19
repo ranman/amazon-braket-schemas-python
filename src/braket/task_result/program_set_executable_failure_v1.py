@@ -13,7 +13,8 @@
 
 from enum import Enum
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common.schema_base import BraketSchemaBase
 from braket.schema_common.schema_header import BraketSchemaHeader
@@ -25,7 +26,7 @@ class FailureCategory(str, Enum):
     SERVICE = "SERVICE"
 
 
-class ProgramSetExecutableFailureMetadata(BaseModel):
+class ProgramSetExecutableFailureMetadata(BraketBaseModel):
     """
     Attributes:
         failureReason (str): The reason stating why the executable failed.
@@ -52,7 +53,7 @@ class ProgramSetExecutableFailure(BraketSchemaBase):
         name="braket.task_result.program_set_executable_failure", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_EXECUTABLE_FAILURE_HEADER, const=_EXECUTABLE_FAILURE_HEADER
+        default=_EXECUTABLE_FAILURE_HEADER
     )
 
     inputsIndex: int

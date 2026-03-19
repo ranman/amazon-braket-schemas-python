@@ -11,10 +11,9 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-import json
 from typing import Optional, Union
 
-from pydantic.v1 import Field
+from pydantic import Field, field_serializer, field_validator
 
 from braket.device_schema.device_action_properties import DeviceActionType
 from braket.device_schema.device_capabilities import DeviceCapabilities
@@ -28,23 +27,6 @@ from braket.device_schema.standardized_gate_model_qpu_device_properties_v3 impor
     StandardizedGateModelQpuDeviceProperties,
 )
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
-
-
-def _loads_with_provider(serialized: str) -> dict:
-    deserialized = json.loads(serialized)
-    provider = deserialized.get("provider")
-    deserialized["provider"] = (
-        IonqProviderProperties.parse_raw(json.dumps(provider)).dict() if provider else None
-    )
-    return deserialized
-
-
-def _dumps_with_provider(payload: dict, **kwargs):
-    provider = payload.get("provider")
-    payload["provider"] = (
-        json.loads(IonqProviderProperties.parse_obj(provider).json()) if provider else None
-    )
-    return json.dumps(payload, **kwargs)
 
 
 class IonqDeviceCapabilities(BraketSchemaBase, DeviceCapabilities):
@@ -124,19 +106,26 @@ class IonqDeviceCapabilities(BraketSchemaBase, DeviceCapabilities):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.ionq.ionq_device_capabilities", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     action: dict[
         Union[DeviceActionType, str],
         Union[OpenQASMDeviceActionProperties, JaqcdDeviceActionProperties],
     ]
     paradigm: GateModelQpuParadigmProperties
-    provider: Optional[IonqProviderProperties]
-    standardized: Optional[StandardizedGateModelQpuDeviceProperties]
+    provider: Optional[IonqProviderProperties] = None
+    standardized: Optional[StandardizedGateModelQpuDeviceProperties] = None
 
-    class Config:
-        # Pydantic does not use the custom encoders/decoders of nested models:
-        # https://github.com/pydantic/pydantic/issues/2277#issuecomment-1236369282
-        # This should be fixed in Pydantic v2:
-        # https://github.com/pydantic/pydantic/discussions/4456
-        json_loads = _loads_with_provider
-        json_dumps = _dumps_with_provider
+    @field_validator("provider", mode="before")
+    @classmethod
+    def validate_provider(cls, value):
+        if value is None or isinstance(value, IonqProviderProperties):
+            return value
+        if isinstance(value, str):
+            return IonqProviderProperties.model_validate_json(value)
+        return IonqProviderProperties.model_validate(value)
+
+    @field_serializer("provider")
+    def serialize_provider(self, value):
+        if value is None:
+            return None
+        return value.model_dump(mode="json")

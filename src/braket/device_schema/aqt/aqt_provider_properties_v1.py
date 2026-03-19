@@ -13,13 +13,14 @@
 
 from datetime import datetime
 
-from pydantic.v1 import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict, Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common.schema_base import BraketSchemaBase
 from braket.schema_common.schema_header import BraketSchemaHeader
 
 
-class GateFidelity(BaseModel):
+class GateFidelity(BraketBaseModel):
     """**Gate fidelity**
 
     Specifies the gate fidelity with a value between 0 and 100 and an additional
@@ -30,7 +31,7 @@ class GateFidelity(BaseModel):
     uncertainty: float = Field(ge=0, le=100)
 
 
-class PositiveFloatValueWithUncertainty(BaseModel):
+class PositiveFloatValueWithUncertainty(BraketBaseModel):
     value: float = Field(gt=0)
     uncertainty: float = Field(ge=0)
 
@@ -106,7 +107,7 @@ Average duration to execute a two-qubit gate in microseconds.
 """
 
 
-class Characterisation(BaseModel):
+class Characterisation(BraketBaseModel):
     """Characterisation data describing a resources properties.
 
     Attributes:
@@ -161,5 +162,5 @@ class AqtProviderProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.aqt.aqt_provider_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     properties: Characterisation

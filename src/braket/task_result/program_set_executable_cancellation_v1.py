@@ -10,10 +10,10 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class ProgramSetExecutableCancellationMetadata(BaseModel):
+class ProgramSetExecutableCancellationMetadata(BraketBaseModel):
     """
     Attributes:
         status (str): Status of the task; this should always be CANCELLED.

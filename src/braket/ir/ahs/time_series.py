@@ -13,10 +13,10 @@
 
 from decimal import Decimal
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class TimeSeries(BaseModel):
+class TimeSeries(BraketBaseModel):
     """
     Specifies the TimeSeries, real-valued time series
 

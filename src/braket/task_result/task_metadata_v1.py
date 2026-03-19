@@ -13,7 +13,7 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import Field, conint, constr
+from pydantic import Field, conint, constr
 
 from braket.device_schema.common.gate_model_device_parameters_v1 import GateModelDeviceParameters
 from braket.device_schema.dwave import (
@@ -62,7 +62,7 @@ class TaskMetadata(BraketSchemaBase):
     _TASK_METADATA_HEADER = BraketSchemaHeader(name="braket.task_result.task_metadata", version="1")
 
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_TASK_METADATA_HEADER, const=_TASK_METADATA_HEADER
+        default=_TASK_METADATA_HEADER
     )
     id: constr(min_length=1)
     shots: conint(ge=0)
@@ -80,8 +80,8 @@ class TaskMetadata(BraketSchemaBase):
             IqmDeviceParameters,
             GateModelDeviceParameters,
         ]
-    ]
-    createdAt: Optional[constr(min_length=1, max_length=24)]
-    endedAt: Optional[constr(min_length=1, max_length=24)]
-    status: Optional[constr(min_length=1, max_length=20)]
-    failureReason: Optional[constr(min_length=1)]
+    ] = None
+    createdAt: Optional[constr(min_length=1, max_length=24)] = None
+    endedAt: Optional[constr(min_length=1, max_length=24)] = None
+    status: Optional[constr(min_length=1, max_length=20)] = None
+    failureReason: Optional[constr(min_length=1)] = None

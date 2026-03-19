@@ -12,7 +12,7 @@
 # language governing permissions and limitations under the License.
 
 import pytest
-from pydantic.v1 import ValidationError
+from pydantic import ValidationError
 
 from braket.task_result.task_metadata_v1 import TaskMetadata
 
@@ -95,7 +95,7 @@ def test_correct_metadata_all(device_parameters, id, device_id, shots):
     assert metadata.id == id
     assert metadata.deviceId == device_id
     assert metadata.shots == shots
-    assert metadata.deviceParameters == device_parameters
+    assert metadata.deviceParameters.model_dump() == device_parameters
     assert metadata.createdAt == createdAt
     assert metadata.endedAt == endedAt
     assert metadata.status == status

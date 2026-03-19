@@ -11,37 +11,16 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-import json
 from importlib import import_module
 from typing import Optional
 
-from pydantic.v1 import Field
+from pydantic import Field, field_serializer, field_validator
 
 from braket.device_schema.error_mitigation.error_mitigation_properties import (
     ErrorMitigationProperties,
 )
 from braket.device_schema.error_mitigation.error_mitigation_scheme import ErrorMitigationScheme
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
-
-
-def _loads_with_error_mitigation(serialized: str) -> dict:
-    deserialized = json.loads(serialized)
-    em = deserialized.get("errorMitigation") or {}
-    em_with_types = {}
-    for k, v in em.items():
-        split = k.rsplit(".", 1)
-        em_with_types[getattr(import_module(split[0]), split[1])] = v
-    deserialized["errorMitigation"] = em_with_types or None
-    return deserialized
-
-
-def _dumps_with_error_mitigation(payload: dict, **kwargs):
-    em = payload.get("errorMitigation") or {}
-    em_serialized = {f"{k.__module__}.{k.__name__}": v for k, v in em.items()}
-    payload["errorMitigation"] = em_serialized or None
-    return json.dumps(payload, **kwargs)
-
-
 class IonqProviderProperties(BraketSchemaBase):
     """
     This defines the properties common to all the IonQ devices.
@@ -94,11 +73,28 @@ class IonqProviderProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.ionq.ionq_provider_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     fidelity: dict[str, dict[str, float]]
     timing: dict[str, float]
     errorMitigation: Optional[dict[type[ErrorMitigationScheme], ErrorMitigationProperties]] = None
 
-    class Config:
-        json_loads = _loads_with_error_mitigation
-        json_dumps = _dumps_with_error_mitigation
+    @field_validator("errorMitigation", mode="before")
+    @classmethod
+    def validate_error_mitigation(cls, value):
+        if value is None:
+            return None
+
+        validated_value = {}
+        for key, properties in value.items():
+            if isinstance(key, str):
+                split = key.rsplit(".", 1)
+                key = getattr(import_module(split[0]), split[1])
+            validated_value[key] = properties
+
+        return validated_value
+
+    @field_serializer("errorMitigation")
+    def serialize_error_mitigation(self, value):
+        if not value:
+            return None
+        return {f"{key.__module__}.{key.__name__}": properties for key, properties in value.items()}

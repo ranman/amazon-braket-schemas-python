@@ -14,16 +14,17 @@
 from enum import Enum
 from typing import Optional, Union
 
-from pydantic.v1 import BaseModel, constr
+from pydantic import constr
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class Control(BaseModel):
-    name: constr(regex=r"^ctrl$")
+class Control(BraketBaseModel):
+    name: constr(pattern=r"^ctrl$")
     max_qubits: Optional[int] = None  # None indicates no limit
 
 
-class NegControl(BaseModel):
-    name: constr(regex=r"^negctrl$")
+class NegControl(BraketBaseModel):
+    name: constr(pattern=r"^negctrl$")
     max_qubits: Optional[int] = None  # None indicates no limit
 
 
@@ -32,13 +33,13 @@ class ExponentType(str, Enum):
     FLOAT = "float"
 
 
-class Power(BaseModel):
-    name: constr(regex=r"^pow$")
+class Power(BraketBaseModel):
+    name: constr(pattern=r"^pow$")
     exponent_types: list[ExponentType]
 
 
-class Inverse(BaseModel):
-    name: constr(regex=r"^inv$")
+class Inverse(BraketBaseModel):
+    name: constr(pattern=r"^inv$")
 
 
 Modifier = Union[Control, NegControl, Power, Inverse]

@@ -13,10 +13,10 @@
 
 from typing import Any, Optional
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class Frame(BaseModel):
+class Frame(BraketBaseModel):
     """
     Defines the pre-built frames for the given hardware.  For more details on frames
     refer to the OpenQasm/OpenPulse documentation
@@ -34,8 +34,8 @@ class Frame(BaseModel):
     frameId: str
     portId: str
     frequency: float
-    centerFrequency: Optional[float]
+    centerFrequency: Optional[float] = None
     phase: float
-    associatedGate: Optional[str]
-    qubitMappings: Optional[list[int]]
-    qhpSpecificProperties: Optional[dict[str, Any]]
+    associatedGate: Optional[str] = None
+    qubitMappings: Optional[list[int]] = None
+    qhpSpecificProperties: Optional[dict[str, Any]] = None

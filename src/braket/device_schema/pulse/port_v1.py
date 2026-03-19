@@ -14,7 +14,7 @@
 from enum import Enum
 from typing import Any, Optional
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
 class Direction(Enum):
@@ -26,7 +26,7 @@ class Direction(Enum):
     rx = "rx"
 
 
-class Port(BaseModel):
+class Port(BraketBaseModel):
     """
     Represents a hardware port that may be used for pulse control. For more details on ports
     refer to the OpenQasm/OpenPulse documentation
@@ -43,6 +43,6 @@ class Port(BaseModel):
     direction: Direction
     portType: str
     dt: float
-    qubitMappings: Optional[list[int]]
-    centerFrequencies: Optional[set[float]]
-    qhpSpecificProperties: Optional[dict[str, Any]]
+    qubitMappings: Optional[list[int]] = None
+    centerFrequencies: Optional[set[float]] = None
+    qhpSpecificProperties: Optional[dict[str, Any]] = None

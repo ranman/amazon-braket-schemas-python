@@ -13,7 +13,8 @@
 
 from typing import Any, Optional, Union
 
-from pydantic.v1 import BaseModel, Field, validator
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.ir.jaqcd.instructions import (
     CV,
@@ -216,13 +217,13 @@ class Program(BraketSchemaBase):
     """
 
     _PROGRAM_HEADER = BraketSchemaHeader(name="braket.ir.jaqcd.program", version="1")
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     instructions: list[Any]
-    results: Optional[list[Results]]
-    basis_rotation_instructions: Optional[list[Any]]
+    results: Optional[list[Results]] = None
+    basis_rotation_instructions: Optional[list[Any]] = None
 
-    @validator("instructions", "basis_rotation_instructions", each_item=True, pre=True)
-    def validate_instructions(cls, value, field):
+    @classmethod
+    def _validate_instruction(cls, value, field_name: str):
         """
         Pydantic uses the validation subsystem to create objects. This custom validator has
         2 purposes:
@@ -235,7 +236,7 @@ class Program(BraketSchemaBase):
                 and (value.type not in _valid_noise_channels)
                 and (value.type not in _valid_compiler_directives)
             ):
-                raise ValueError(f"Invalid value.type specified: {value} for field: {field}")
+                raise ValueError(f"Invalid value.type specified: {value} for field: {field_name}")
             return value
 
         if value is not None and "type" in value:
@@ -246,6 +247,17 @@ class Program(BraketSchemaBase):
             elif value["type"] in _valid_compiler_directives:
                 return _valid_compiler_directives[value["type"]](**value)
             else:
-                raise ValueError(f"Invalid instruction specified: {value} for field: {field}")
+                raise ValueError(f"Invalid instruction specified: {value} for field: {field_name}")
         else:
-            raise ValueError(f"Invalid type or value specified: {value} for field: {field}")
+            raise ValueError(f"Invalid type or value specified: {value} for field: {field_name}")
+
+    @field_validator("instructions", "basis_rotation_instructions", mode="before")
+    @classmethod
+    def validate_instructions(cls, value, info: ValidationInfo):
+        if value is None:
+            return None
+        if not isinstance(value, list):
+            raise ValueError(
+                f"Invalid type or value specified: {value} for field: {info.field_name}"
+            )
+        return [cls._validate_instruction(item, info.field_name) for item in value]

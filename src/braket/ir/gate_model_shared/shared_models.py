@@ -13,10 +13,20 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import BaseModel, confloat, conint, conlist, constr, root_validator
+from pydantic import confloat, conint, conlist, constr, model_validator
+from braket.schema_common.braket_base_model import BraketBaseModel
+
+_OBSERVABLE_COEF_REGEX = r"(-?\d*\.?\d*\s*\*\s*)"
+_OBSERVABLE_OP_REGEX = r"[xyzhi]"
+_OBSERVABLE_TERM_REGEX = (
+    rf"{_OBSERVABLE_COEF_REGEX}?{_OBSERVABLE_OP_REGEX}(\s*@\s*{_OBSERVABLE_OP_REGEX})*"
+)
+_OBSERVABLE_HAMILTONIAN_REGEX = (
+    rf"{_OBSERVABLE_TERM_REGEX}(\s*\+\s*{_OBSERVABLE_TERM_REGEX})*"
+)
 
 
-class SingleTarget(BaseModel):
+class SingleTarget(BraketBaseModel):
     """
     Single target index.
 
@@ -30,7 +40,7 @@ class SingleTarget(BaseModel):
     target: conint(ge=0)
 
 
-class DoubleTarget(BaseModel):
+class DoubleTarget(BraketBaseModel):
     """
     Target indices of length 2.
 
@@ -41,10 +51,10 @@ class DoubleTarget(BaseModel):
         >>> DoubleTarget(targets=[0, 1])
     """
 
-    targets: conlist(conint(ge=0), min_items=2, max_items=2)
+    targets: conlist(conint(ge=0), min_length=2, max_length=2)
 
 
-class MultiTarget(BaseModel):
+class MultiTarget(BraketBaseModel):
     """
     Variable length target indices.
 
@@ -55,10 +65,10 @@ class MultiTarget(BaseModel):
         >>> MultiTarget(targets=[0, 1])
     """
 
-    targets: conlist(conint(ge=0), min_items=1)
+    targets: conlist(conint(ge=0), min_length=1)
 
 
-class OptionalMultiTarget(BaseModel):
+class OptionalMultiTarget(BraketBaseModel):
     """
     Optional variable length target indices
 
@@ -69,10 +79,10 @@ class OptionalMultiTarget(BaseModel):
         >>> OptionalMultiTarget(targets=[0, 1])
     """
 
-    targets: Optional[conlist(conint(ge=0), min_items=1)]
+    targets: Optional[conlist(conint(ge=0), min_length=1)] = None
 
 
-class OptionalNestedMultiTarget(BaseModel):
+class OptionalNestedMultiTarget(BraketBaseModel):
     """
     Optional variable length nested target indices for Hamiltonians
 
@@ -84,20 +94,20 @@ class OptionalNestedMultiTarget(BaseModel):
         >>> OptionalNestedMultiTarget(targets=[[0, 1], [2]])
     """
 
-    targets: Optional[conlist(conlist(conint(ge=0), min_items=1), min_items=1)]
+    targets: Optional[conlist(conlist(conint(ge=0), min_length=1), min_length=1)] = None
 
 
-class OptionalMultiParameter(BaseModel):
+class OptionalMultiParameter(BraketBaseModel):
     """
     Variable length parameter names.
     Attributes:
         parameters (Optional[List[str]]): A list of parameter names.
     """
 
-    parameters: Optional[conlist(constr(min_length=1), min_items=0)]
+    parameters: Optional[conlist(constr(min_length=1), min_length=0)] = None
 
 
-class MultiControl(BaseModel):
+class MultiControl(BraketBaseModel):
     """
     Variable length control indices.
 
@@ -108,10 +118,10 @@ class MultiControl(BaseModel):
         >>> MultiControl(controls=[0, 1])
     """
 
-    controls: conlist(conint(ge=0), min_items=1)
+    controls: conlist(conint(ge=0), min_length=1)
 
 
-class DoubleControl(BaseModel):
+class DoubleControl(BraketBaseModel):
     """
     Control indices of length 2.
 
@@ -122,10 +132,10 @@ class DoubleControl(BaseModel):
         >>> DoubleControl(targets=[0, 1])
     """
 
-    controls: conlist(conint(ge=0), min_items=2, max_items=2)
+    controls: conlist(conint(ge=0), min_length=2, max_length=2)
 
 
-class SingleControl(BaseModel):
+class SingleControl(BraketBaseModel):
     """
     Single control index.
 
@@ -139,7 +149,7 @@ class SingleControl(BaseModel):
     control: conint(ge=0)
 
 
-class Angle(BaseModel):
+class Angle(BraketBaseModel):
     """
     Single angle in radians (floating point).
 
@@ -154,7 +164,7 @@ class Angle(BaseModel):
     angle: confloat(gt=float("-inf"), lt=float("inf"))
 
 
-class SingleProbability(BaseModel):
+class SingleProbability(BraketBaseModel):
     """
     A single probability parameter for bit/phase flip noise channel.
     The probability range is [0,0.5] to make the channel meaningful.
@@ -170,7 +180,7 @@ class SingleProbability(BaseModel):
     probability: confloat(ge=float("0.0"), le=float("0.5"))
 
 
-class SingleProbability_34(BaseModel):
+class SingleProbability_34(BraketBaseModel):
     """
     A single probability parameter for depolarizing/two-qubit-dephasing noise channel.
     The probability range is [0,3/4], as the channel is fully mixing at p = 3/4.
@@ -186,7 +196,7 @@ class SingleProbability_34(BaseModel):
     probability: confloat(ge=float("0.0"), le=float("0.75"))
 
 
-class SingleProbability_1516(BaseModel):
+class SingleProbability_1516(BraketBaseModel):
     """
     A single probability parameter for two-qubit-depolarizing noise channel.
     The probability range is [0,15/16], as the channel is fully mixing at p = 15/16.
@@ -202,7 +212,7 @@ class SingleProbability_1516(BaseModel):
     probability: confloat(ge=float("0.0"), le=float("0.9375"))
 
 
-class DampingProbability(BaseModel):
+class DampingProbability(BraketBaseModel):
     """
     The parameter for the amplitude/phase damping channel
 
@@ -216,7 +226,7 @@ class DampingProbability(BaseModel):
     gamma: confloat(ge=float("0.0"), le=float("1.0"))
 
 
-class DampingSingleProbability(BaseModel):
+class DampingSingleProbability(BraketBaseModel):
     """
     The parameter for the generalized amplitude damping channel
 
@@ -230,7 +240,7 @@ class DampingSingleProbability(BaseModel):
     probability: confloat(ge=float("0.0"), le=float("1.0"))
 
 
-class TripleProbability(BaseModel):
+class TripleProbability(BraketBaseModel):
     """
     A triple-probability parameter set for the Pauli noise channel.
 
@@ -246,19 +256,19 @@ class TripleProbability(BaseModel):
     probY: confloat(ge=float("0.0"), le=float("1.0"))
     probZ: confloat(ge=float("0.0"), le=float("1.0"))
 
-    @root_validator
-    def validate_probabilities(cls, values):
+    @model_validator(mode="after")
+    def validate_probabilities(self) -> "TripleProbability":
         """
         Pydantic uses the validation subsystem to create objects. This custom validator has
         the purpose to ensure probX + probY + probZ <= 1.
         """
-        p1, p2, p3 = values.get("probX"), values.get("probY"), values.get("probZ")
+        p1, p2, p3 = self.probX, self.probY, self.probZ
         if p1 + p2 + p3 > 1:
             raise ValueError("Sum of probabilities cannot exceed 1.")
-        return values
+        return self
 
 
-class MultiProbability(BaseModel):
+class MultiProbability(BraketBaseModel):
     """A multi-value-probability parameter set for the Pauli noise channel.
 
     Attributes:
@@ -270,18 +280,18 @@ class MultiProbability(BaseModel):
     """
 
     probabilities: dict[
-        constr(regex="^[IXYZ]+$", min_length=1), confloat(ge=float("0.0"), le=float("1.0"))
+        constr(pattern="^[IXYZ]+$", min_length=1), confloat(ge=float("0.0"), le=float("1.0"))
     ]
 
-    @root_validator
-    def validate_probabilities(cls, values):
+    @model_validator(mode="after")
+    def validate_probabilities(self) -> "MultiProbability":
         """
         Pydantic uses the validation subsystem to create objects.
         This custom validator has the purpose to ensure sum(probabilities) <= 1
         and that the lengths of each Pauli string are equal.
         """
 
-        probabilities = values.get("probabilities")
+        probabilities = self.probabilities
         if not probabilities:
             raise ValueError("Pauli dictionary must not be empty.")
 
@@ -303,10 +313,10 @@ class MultiProbability(BaseModel):
                 f"Total probability must be a real number in the interval [0, 1]. Total probability was {total_prob}."  # noqa: E501
             )
 
-        return values
+        return self
 
 
-class TwoDimensionalMatrix(BaseModel):
+class TwoDimensionalMatrix(BraketBaseModel):
     """
     Two-dimensional non-empty matrix.
 
@@ -322,14 +332,14 @@ class TwoDimensionalMatrix(BaseModel):
 
     matrix: conlist(
         conlist(
-            conlist(confloat(gt=float("-inf"), lt=float("inf")), min_items=2, max_items=2),
-            min_items=1,
+            conlist(confloat(gt=float("-inf"), lt=float("inf")), min_length=2, max_length=2),
+            min_length=1,
         ),
-        min_items=1,
+        min_length=1,
     )
 
 
-class TwoDimensionalMatrixList(BaseModel):
+class TwoDimensionalMatrixList(BraketBaseModel):
     """
     List of two-dimensional non-empty matrices.
 
@@ -350,19 +360,19 @@ class TwoDimensionalMatrixList(BaseModel):
     matrices: conlist(
         conlist(
             conlist(
-                conlist(confloat(gt=float("-inf"), lt=float("inf")), min_items=2, max_items=2),
-                min_items=1,
-                max_items=4,
+                conlist(confloat(gt=float("-inf"), lt=float("inf")), min_length=2, max_length=2),
+                min_length=1,
+                max_length=4,
             ),
-            min_items=1,
-            max_items=4,
+            min_length=1,
+            max_length=4,
         ),
-        min_items=1,
-        max_items=16,
+        min_length=1,
+        max_length=16,
     )
 
 
-class Observable(BaseModel):
+class Observable(BraketBaseModel):
     """
     An observable. If given list is more than one element, this is the tensor product
     of each operator in the list.
@@ -382,31 +392,27 @@ class Observable(BaseModel):
         >>> Observable(observable="2 * x @ y + 3 * z")
     """
 
-    _coef_regex = r"(-?\d*\.?\d*\s*\*\s*)"
-    _obs_regex = r"[xyzhi]"
-    _term_regex = rf"{_coef_regex}?{_obs_regex}(\s*@\s*{_obs_regex})*"
-    _hamiltonian_regex = rf"{_term_regex}(\s*\+\s*{_term_regex})*"
     observable: Union[
         conlist(
             Union[
-                constr(regex="(x|y|z|h|i)"),
+                constr(pattern="^(x|y|z|h|i)$"),
                 conlist(
                     conlist(
                         conlist(
-                            confloat(gt=float("-inf"), lt=float("inf")), min_items=2, max_items=2
+                            confloat(gt=float("-inf"), lt=float("inf")), min_length=2, max_length=2
                         ),
-                        min_items=2,
+                        min_length=2,
                     ),
-                    min_items=2,
+                    min_length=2,
                 ),
             ],
-            min_items=1,
+            min_length=1,
         ),
-        constr(regex=_hamiltonian_regex),
+        constr(pattern=_OBSERVABLE_HAMILTONIAN_REGEX),
     ]
 
 
-class MultiState(BaseModel):
+class MultiState(BraketBaseModel):
     """
     A list of states in bitstring form.
 
@@ -418,10 +424,10 @@ class MultiState(BaseModel):
         >>> lMultiState(states=["10", "10"])
     """
 
-    states: conlist(constr(regex="^[01]+$", min_length=1), min_items=1)
+    states: conlist(constr(pattern="^[01]+$", min_length=1), min_length=1)
 
 
-class CompilerDirective(BaseModel):
+class CompilerDirective(BraketBaseModel):
     """
     A Compiler Directive to preserve a block of code between StartVerbatimBlock
     and EndVerbatimBlock directives.
@@ -434,4 +440,4 @@ class CompilerDirective(BaseModel):
         >>> CompilerDirective (directive="EndVerbatimBlock")
     """
 
-    directive: constr(regex="^(Start|End)VerbatimBlock$")
+    directive: constr(pattern="^(Start|End)VerbatimBlock$")

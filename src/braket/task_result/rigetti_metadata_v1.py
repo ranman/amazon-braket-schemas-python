@@ -13,12 +13,13 @@
 
 from typing import Optional
 
-from pydantic.v1 import BaseModel, Field, confloat, conint, conlist, constr
+from pydantic import Field, confloat, conint, conlist, constr
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class NativeQuilMetadata(BaseModel):
+class NativeQuilMetadata(BraketBaseModel):
     """
     Schema to hold native quil metadata returned by
     Rigetti after compilation.
@@ -72,8 +73,8 @@ class RigettiMetadata(BraketSchemaBase):
         name="braket.task_result.rigetti_metadata", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_RIGETTI_METADATA_HEADER, const=_RIGETTI_METADATA_HEADER
+        default=_RIGETTI_METADATA_HEADER
     )
 
-    nativeQuilMetadata: Optional[NativeQuilMetadata]
+    nativeQuilMetadata: Optional[NativeQuilMetadata] = None
     compiledProgram: constr(min_length=2)

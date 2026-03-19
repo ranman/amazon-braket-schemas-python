@@ -13,7 +13,7 @@
 
 from typing import Optional
 
-from pydantic.v1 import constr
+from pydantic import constr
 
 from braket.device_schema.device_action_properties import DeviceActionProperties
 from braket.device_schema.result_type import ResultType
@@ -48,7 +48,7 @@ class JaqcdDeviceActionProperties(DeviceActionProperties):
 
     """
 
-    actionType: constr(regex=r"^braket\.ir\.jaqcd\.program$")
+    actionType: constr(pattern=r"^braket\.ir\.jaqcd\.program$")
     supportedOperations: list[str]
-    supportedResultTypes: Optional[list[ResultType]]
+    supportedResultTypes: Optional[list[ResultType]] = None
     disabledQubitRewiringSupported: Optional[bool] = None

@@ -13,7 +13,7 @@
 
 from typing import Optional
 
-from pydantic.v1 import Field, conint, conlist
+from pydantic import Field, conint, conlist
 
 from braket.schema_common.schema_base import BraketSchemaBase, BraketSchemaHeader
 from braket.task_result.additional_metadata import AdditionalMetadata
@@ -41,11 +41,11 @@ class AnnealingTaskResult(BraketSchemaBase):
         name="braket.task_result.annealing_task_result", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_ANNEALING_TASK_RESULT_HEADER, const=_ANNEALING_TASK_RESULT_HEADER
+        default=_ANNEALING_TASK_RESULT_HEADER
     )
-    solutions: Optional[list[conlist(conint(ge=-1, le=3), min_items=1)]]
-    solutionCounts: Optional[list[conint(ge=0)]]
-    values: Optional[list[float]]
-    variableCount: Optional[conint(ge=0)]
+    solutions: Optional[list[conlist(conint(ge=-1, le=3), min_length=1)]] = None
+    solutionCounts: Optional[list[conint(ge=0)]] = None
+    values: Optional[list[float]] = None
+    variableCount: Optional[conint(ge=0)] = None
     taskMetadata: TaskMetadata
     additionalMetadata: AdditionalMetadata

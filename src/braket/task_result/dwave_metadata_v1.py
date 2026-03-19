@@ -13,12 +13,13 @@
 
 from typing import Optional
 
-from pydantic.v1 import BaseModel, Field, conint, conlist
+from pydantic import Field, conint, conlist
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class DwaveTiming(BaseModel):
+class DwaveTiming(BraketBaseModel):
     """
     The D-Wave timing metadata result schema.
 
@@ -28,19 +29,19 @@ class DwaveTiming(BaseModel):
         >>> DwaveTiming(qpuSamplingTime=1575, qpuAnnealTimePerSample=20)
     """
 
-    qpuSamplingTime: Optional[conint(ge=0)]
-    qpuAnnealTimePerSample: Optional[conint(ge=0)]
-    qpuAccessTime: Optional[conint(ge=0)]
-    qpuAccessOverheadTime: Optional[conint(ge=0)]
-    qpuReadoutTimePerSample: Optional[conint(ge=0)]
-    qpuProgrammingTime: Optional[conint(ge=0)]
-    qpuDelayTimePerSample: Optional[conint(ge=0)]
-    postProcessingOverheadTime: Optional[conint(ge=0)]
-    totalPostProcessingTime: Optional[conint(ge=0)]
-    totalRealTime: Optional[conint(ge=0)]
-    runTimeChip: Optional[conint(ge=0)]
-    annealTimePerRun: Optional[conint(ge=0)]
-    readoutTimePerRun: Optional[conint(ge=0)]
+    qpuSamplingTime: Optional[conint(ge=0)] = None
+    qpuAnnealTimePerSample: Optional[conint(ge=0)] = None
+    qpuAccessTime: Optional[conint(ge=0)] = None
+    qpuAccessOverheadTime: Optional[conint(ge=0)] = None
+    qpuReadoutTimePerSample: Optional[conint(ge=0)] = None
+    qpuProgrammingTime: Optional[conint(ge=0)] = None
+    qpuDelayTimePerSample: Optional[conint(ge=0)] = None
+    postProcessingOverheadTime: Optional[conint(ge=0)] = None
+    totalPostProcessingTime: Optional[conint(ge=0)] = None
+    totalRealTime: Optional[conint(ge=0)] = None
+    runTimeChip: Optional[conint(ge=0)] = None
+    annealTimePerRun: Optional[conint(ge=0)] = None
+    readoutTimePerRun: Optional[conint(ge=0)] = None
 
 
 class DwaveMetadata(BraketSchemaBase):
@@ -62,7 +63,7 @@ class DwaveMetadata(BraketSchemaBase):
         name="braket.task_result.dwave_metadata", version="1"
     )
     braketSchemaHeader: BraketSchemaHeader = Field(
-        default=_DWAVE_METADATA_HEADER, const=_DWAVE_METADATA_HEADER
+        default=_DWAVE_METADATA_HEADER
     )
     activeVariables: conlist(conint(ge=0))
     timing: DwaveTiming

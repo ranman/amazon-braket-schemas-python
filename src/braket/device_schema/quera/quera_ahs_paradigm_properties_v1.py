@@ -14,12 +14,13 @@
 from decimal import Decimal
 from typing import Annotated, Optional
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
 
-class Area(BaseModel):
+class Area(BraketBaseModel):
     """
     The area of the FOV
     Attributes:
@@ -33,7 +34,7 @@ class Area(BaseModel):
     height: Decimal
 
 
-class Geometry(BaseModel):
+class Geometry(BraketBaseModel):
     """
     Spacing or number of sites or rows
     Attributes:
@@ -53,7 +54,7 @@ class Geometry(BaseModel):
     numberSitesMax: int
 
 
-class Lattice(BaseModel):
+class Lattice(BraketBaseModel):
     """
     Spacing or number of sites or rows
     Attributes:
@@ -65,7 +66,7 @@ class Lattice(BaseModel):
     geometry: Geometry
 
 
-class RydbergGlobal(BaseModel):
+class RydbergGlobal(BraketBaseModel):
     """
     Constraints for the parameters of the driving field that drives the
         ground-to-Rydberg transition uniformly on all atoms
@@ -108,7 +109,7 @@ class RydbergGlobal(BaseModel):
     timeMax: Decimal
 
 
-class RydbergLocal(BaseModel):
+class RydbergLocal(BraketBaseModel):
     """
     Constraints for the parameters of the local detuning
     Attributes:
@@ -139,7 +140,7 @@ class RydbergLocal(BaseModel):
     timeDeltaMin: Decimal
 
 
-class Rydberg(BaseModel):
+class Rydberg(BraketBaseModel):
     """
     Parameters determining the limitations of the Rydberg Hamiltonian
     Attributes:
@@ -154,7 +155,7 @@ class Rydberg(BaseModel):
     rydbergLocal: Optional[RydbergLocal] = None
 
 
-class PerformanceLattice(BaseModel):
+class PerformanceLattice(BraketBaseModel):
     """
     Uncertainties of atomic site arrangements
     Attributes:
@@ -235,7 +236,7 @@ class PerformanceLattice(BaseModel):
     atomDetectionErrorFalseNegativeWorst: Annotated[Decimal, Field(ge=0, le=1)]
 
 
-class RabiCorrection(BaseModel):
+class RabiCorrection(BraketBaseModel):
     """
     Correction factors for calculating the fraction of the expected Rabi oscillation frequency as a
         function of ramp time, in the absence of any local detuning pattern.
@@ -249,7 +250,7 @@ class RabiCorrection(BaseModel):
     rabiCorrection: Annotated[Decimal, Field(ge=0.0, le=1.0)]
 
 
-class PerformanceRydbergGlobal(BaseModel):
+class PerformanceRydbergGlobal(BraketBaseModel):
     """
     Performance metrics for the global driving field
     Attributes:
@@ -339,7 +340,7 @@ class PerformanceRydbergGlobal(BaseModel):
     rabiAmplitudeRampCorrection: list[RabiCorrection]
 
 
-class PerformanceRydbergLocal(BaseModel):
+class PerformanceRydbergLocal(BraketBaseModel):
     """
     Performance metrics for the local detuning
     Attributes:
@@ -366,7 +367,7 @@ class PerformanceRydbergLocal(BaseModel):
     crosstalk: Decimal
 
 
-class PerformanceRydberg(BaseModel):
+class PerformanceRydberg(BraketBaseModel):
     """
     Performance metrics of the global driving field and the local detuning
     Attributes:
@@ -378,7 +379,7 @@ class PerformanceRydberg(BaseModel):
     rydbergLocal: Optional[PerformanceRydbergLocal] = None
 
 
-class Performance(BaseModel):
+class Performance(BraketBaseModel):
     """
     Parameters determining the limitations of the QuEra device
     Attributes:
@@ -518,7 +519,7 @@ class QueraAhsParadigmProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.quera.quera_ahs_paradigm_properties", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
     qubitCount: int
     lattice: Lattice
     rydberg: Rydberg

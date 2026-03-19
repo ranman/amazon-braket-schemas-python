@@ -14,7 +14,7 @@
 import json
 
 import pytest
-from pydantic.v1 import ValidationError
+from pydantic import ValidationError
 
 from braket.device_schema.jaqcd_device_action_properties import JaqcdDeviceActionProperties
 
@@ -37,7 +37,7 @@ def test_valid(valid_input):
     result = JaqcdDeviceActionProperties.parse_raw(json.dumps(valid_input))
     assert result.actionType == "braket.ir.jaqcd.program"
     assert result.supportedOperations == ["x", "y"]
-    assert result.supportedResultTypes == [
+    assert [result_type.model_dump() for result_type in result.supportedResultTypes] == [
         {"name": "resultType1", "observables": ["observable1"], "minShots": 2, "maxShots": 4}
     ]
     assert result.disabledQubitRewiringSupported

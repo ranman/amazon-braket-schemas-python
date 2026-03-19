@@ -14,7 +14,7 @@
 from enum import Enum
 from typing import Union
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
 class DeviceActionType(str, Enum):
@@ -30,7 +30,7 @@ class DeviceActionType(str, Enum):
     AHS = "braket.ir.ahs.program"
 
 
-class DeviceActionProperties(BaseModel):
+class DeviceActionProperties(BraketBaseModel):
     """
     This class defines the actions that can be performed by a device
 

@@ -15,7 +15,8 @@ from datetime import datetime
 from enum import Enum
 from typing import Optional
 
-from pydantic.v1 import BaseModel, Field, confloat
+from pydantic import Field, confloat
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 
@@ -47,7 +48,7 @@ class FidelityTypeName(str, Enum):
     RANDOMIZED_BENCHMARKING = "RANDOMIZED_BENCHMARKING"
 
 
-class FidelityType(BaseModel):
+class FidelityType(BraketBaseModel):
     """
     Fidelity measurement types
     Attributes:
@@ -57,10 +58,10 @@ class FidelityType(BaseModel):
     """
 
     name: FidelityTypeName
-    description: Optional[str]
+    description: Optional[str] = None
 
 
-class Fidelity(BaseModel):
+class Fidelity(BraketBaseModel):
     """
     Describes fidelity of a component or a system
     Attributes:
@@ -73,14 +74,14 @@ class Fidelity(BaseModel):
         unit (FidelityUnit): The expected unit for the fidelity
     """
 
-    fidelityType: Optional[FidelityType]
+    fidelityType: Optional[FidelityType] = None
     fidelity: confloat(ge=0, le=1)
     standardError: Optional[confloat(ge=0, le=1)] = None
     median: Optional[confloat(ge=0, le=1)] = None
     unit: FidelityUnit
 
 
-class Duration(BaseModel):
+class Duration(BraketBaseModel):
     """
     Time duration
     Attributes:
@@ -90,11 +91,11 @@ class Duration(BaseModel):
     """
 
     value: float
-    standardError: Optional[float]
+    standardError: Optional[float] = None
     unit: TimeUnit
 
 
-class OneQubitProperties(BaseModel):
+class OneQubitProperties(BraketBaseModel):
     """
     The standard one-qubit calibration details for a quantum hardware provider
     Attributes:
@@ -218,15 +219,15 @@ class StandardizedGateModelQpuDeviceProperties(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.standardized_gate_model_qpu_device_properties", version="3"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
-    oneQubitProperties: Optional[dict[str, OneQubitProperties]]
-    T1: Optional[Duration]
-    T2: Optional[Duration]
-    readoutFidelity: Optional[list[Fidelity]]
-    readoutDuration: Optional[Duration]
-    singleQubitGateDuration: Optional[Duration]
-    singleQubitFidelity: Optional[list[Fidelity]]
-    twoQubitGateFidelity: Optional[list[Fidelity]]
-    twoQubitGateDuration: Optional[Duration]
-    activeResetDuration: Optional[Duration]
-    updatedAt: Optional[datetime]
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
+    oneQubitProperties: Optional[dict[str, OneQubitProperties]] = None
+    T1: Optional[Duration] = None
+    T2: Optional[Duration] = None
+    readoutFidelity: Optional[list[Fidelity]] = None
+    readoutDuration: Optional[Duration] = None
+    singleQubitGateDuration: Optional[Duration] = None
+    singleQubitFidelity: Optional[list[Fidelity]] = None
+    twoQubitGateFidelity: Optional[list[Fidelity]] = None
+    twoQubitGateDuration: Optional[Duration] = None
+    activeResetDuration: Optional[Duration] = None
+    updatedAt: Optional[datetime] = None

@@ -15,7 +15,7 @@ from datetime import time
 from enum import Enum
 from typing import Union
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
 class ExecutionDay(str, Enum):
@@ -47,7 +47,7 @@ class ExecutionDay(str, Enum):
     SUNDAY = "Sunday"
 
 
-class DeviceExecutionWindow(BaseModel):
+class DeviceExecutionWindow(BraketBaseModel):
     """
     This class defines when a device can execute a given task.
 

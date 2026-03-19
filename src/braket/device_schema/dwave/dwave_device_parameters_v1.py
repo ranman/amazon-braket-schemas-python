@@ -12,7 +12,7 @@
 # language governing permissions and limitations under the License.
 from typing import Optional, Union
 
-from pydantic.v1 import Field
+from pydantic import Field
 
 from braket.device_schema.dwave.dwave_2000Q_device_level_parameters_v1 import (
     Dwave2000QDeviceLevelParameters,
@@ -53,8 +53,8 @@ class DwaveDeviceParameters(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.dwave.dwave_device_parameters", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
-    providerLevelParameters: Optional[DwaveProviderLevelParameters]
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
+    providerLevelParameters: Optional[DwaveProviderLevelParameters] = None
     deviceLevelParameters: Optional[
         Union[DwaveAdvantageDeviceLevelParameters, Dwave2000QDeviceLevelParameters]
-    ]
+    ] = None

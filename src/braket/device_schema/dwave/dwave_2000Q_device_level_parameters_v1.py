@@ -13,7 +13,7 @@
 
 from typing import Optional, Union
 
-from pydantic.v1 import Field
+from pydantic import Field
 
 from braket.device_schema.dwave.dwave_provider_level_parameters_v1 import (
     PostProcessingType,
@@ -79,21 +79,21 @@ class Dwave2000QDeviceLevelParameters(BraketSchemaBase):
     _PROGRAM_HEADER = BraketSchemaHeader(
         name="braket.device_schema.dwave.dwave_2000Q_device_level_parameters", version="1"
     )
-    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER, const=_PROGRAM_HEADER)
-    annealingOffsets: Optional[list[float]]
-    annealingSchedule: Optional[list[list[float]]]
-    annealingDuration: Optional[float] = Field(gt=0)
-    autoScale: Optional[bool]
-    beta: Optional[float]
-    chains: Optional[list[list[int]]]
-    compensateFluxDrift: Optional[bool]
-    fluxBiases: Optional[list[float]]
-    initialState: Optional[list[int]]
-    maxResults: Optional[int] = Field(gt=0)
-    postprocessingType: Optional[Union[PostProcessingType, str]]
-    programmingThermalizationDuration: Optional[int]
-    readoutThermalizationDuration: Optional[int]
-    reduceIntersampleCorrelation: Optional[bool]
-    reinitializeState: Optional[bool]
-    resultFormat: Optional[ResultFormat]
-    spinReversalTransformCount: Optional[int] = Field(gt=0)
+    braketSchemaHeader: BraketSchemaHeader = Field(default=_PROGRAM_HEADER)
+    annealingOffsets: Optional[list[float]] = None
+    annealingSchedule: Optional[list[list[float]]] = None
+    annealingDuration: Optional[float] = Field(default=None, gt=0)
+    autoScale: Optional[bool] = None
+    beta: Optional[float] = None
+    chains: Optional[list[list[int]]] = None
+    compensateFluxDrift: Optional[bool] = None
+    fluxBiases: Optional[list[float]] = None
+    initialState: Optional[list[int]] = None
+    maxResults: Optional[int] = Field(default=None, gt=0)
+    postprocessingType: Optional[Union[PostProcessingType, str]] = None
+    programmingThermalizationDuration: Optional[int] = None
+    readoutThermalizationDuration: Optional[int] = None
+    reduceIntersampleCorrelation: Optional[bool] = None
+    reinitializeState: Optional[bool] = None
+    resultFormat: Optional[ResultFormat] = None
+    spinReversalTransformCount: Optional[int] = Field(default=None, gt=0)

@@ -11,10 +11,9 @@
 # language governing permissions and limitations under the License.
 
 import pytest
-from pydantic.v1.error_wrappers import ValidationError
+from pydantic import ValidationError
 
 from braket.ir.openqasm.program_v1 import Program
-from braket.schema_common.schema_header import BraketSchemaHeader
 
 
 def test_empty_programs_without_inputs():
@@ -55,19 +54,21 @@ def test_openqasm_program_set_with_invalid_input_value_should_raise_validation_e
 def test_json_schema():
     schema = Program.schema()
     schema.pop("description", None)
-    assert schema == {
-        "title": "Program",
-        "type": "object",
-        "properties": {
-            "braketSchemaHeader": {
-                "title": "Braketschemaheader",
-                "default": {"name": "braket.ir.openqasm.program", "version": "1"},
-                "const": BraketSchemaHeader(name="braket.ir.openqasm.program", version="1"),
-            },
-            "source": {"title": "Source", "type": "string"},
-            "inputs": {
-                "title": "Inputs",
+    assert schema["title"] == "Program"
+    assert schema["type"] == "object"
+    assert schema["required"] == ["source"]
+    assert schema["properties"]["braketSchemaHeader"] == {
+        "$ref": "#/$defs/BraketSchemaHeader",
+        "default": {"name": "braket.ir.openqasm.program", "version": "1"},
+    }
+    assert schema["properties"]["source"] == {"title": "Source", "type": "string"}
+    assert schema["properties"]["inputs"] == {
+        "title": "Inputs",
+        "default": None,
+        "anyOf": [
+            {
                 "type": "object",
+                "propertyNames": {"minLength": 1},
                 "additionalProperties": {
                     "anyOf": [
                         {"type": "string", "minLength": 1, "pattern": "^[01]+$"},
@@ -86,6 +87,6 @@ def test_json_schema():
                     ]
                 },
             },
-        },
-        "required": ["source"],
+            {"type": "null"},
+        ],
     }

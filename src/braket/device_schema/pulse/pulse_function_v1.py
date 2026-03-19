@@ -13,10 +13,10 @@
 
 from typing import Optional
 
-from pydantic.v1 import BaseModel
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 
-class PulseFunctionArgument(BaseModel):
+class PulseFunctionArgument(BraketBaseModel):
     """
     Defines a pulse function argument
 
@@ -30,10 +30,10 @@ class PulseFunctionArgument(BaseModel):
     name: str
     type: str
     optional: bool = False
-    description: Optional[str]
+    description: Optional[str] = None
 
 
-class PulseFunction(BaseModel):
+class PulseFunction(BraketBaseModel):
     """
     Describes a pulse function
 
@@ -46,4 +46,4 @@ class PulseFunction(BaseModel):
 
     functionName: str
     arguments: list[PulseFunctionArgument]
-    returnType: Optional[str]
+    returnType: Optional[str] = None

@@ -12,7 +12,7 @@
 # language governing permissions and limitations under the License.
 
 import pytest
-from pydantic.v1 import ValidationError
+from pydantic import ValidationError
 
 from braket.ir.jaqcd.shared_models import Observable
 
@@ -27,14 +27,13 @@ def test_list_partial_non_str():
     Observable(observable=[0, "x"])
 
 
-@pytest.mark.xfail(raises=ValidationError)
 def test_list_non_matching_regex():
-    Observable(observable=["fooy"])
+    with pytest.raises(ValidationError):
+        Observable(observable=["fooy"])
 
-
-@pytest.mark.xfail(raises=ValidationError)
 def test_list_partial_non_matching_regex():
-    Observable(observable=["fooh", "h"])
+    with pytest.raises(ValidationError):
+        Observable(observable=["fooh", "h"])
 
 
 @pytest.mark.xfail(raises=ValidationError)

@@ -11,13 +11,14 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from pydantic.v1 import BaseModel, Field
+from pydantic import ConfigDict, Field
+from braket.schema_common.braket_base_model import BraketBaseModel
 
 from braket.ir.ahs.driving_field import DrivingField
 from braket.ir.ahs.local_detuning import LocalDetuning
 
 
-class Hamiltonian(BaseModel):
+class Hamiltonian(BraketBaseModel):
     """
     Specifies the Hamiltonian
 
@@ -34,6 +35,8 @@ class Hamiltonian(BaseModel):
     drivingFields: list[DrivingField]
     localDetuning: list[LocalDetuning] = Field(alias="shiftingFields")
 
+    model_config = ConfigDict(validate_by_name=True)
+
     def __getattr__(self, name):
         return self.__dict__[name] if name != "shiftingFields" else self.__dict__["localDetuning"]
 
@@ -46,6 +49,3 @@ class Hamiltonian(BaseModel):
         if name == "shiftingFields":
             name = "localDetuning"
         del self.__dict__[name]
-
-    class Config:
-        allow_population_by_field_name = True
